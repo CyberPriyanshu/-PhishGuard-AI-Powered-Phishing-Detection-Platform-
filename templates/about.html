@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}About - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg">
+        <div class="card-body p-5">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-shield-alt text-primary"></i> About PhishGuard
+            </h1>
+
+            <h3 class="text-primary mt-4">What is PhishGuard?</h3>
+            <p>
+                PhishGuard is an educational cybersecurity platform designed to help users identify 
+                phishing attempts and improve their security awareness. This project demonstrates 
+                the application of machine learning and security principles in detecting cyber threats.
+            </p>
+
+            <h3 class="text-primary mt-4">Project Purpose</h3>
+            <p>This platform serves as:</p>
+            <ul>
+                <li><strong>Educational Tool:</strong> Learn about phishing techniques and detection methods</li>
+                <li><strong>Awareness Platform:</strong> Understand common phishing tactics</li>
+                <li><strong>Training Resource:</strong> Practice identifying malicious content</li>
+                <li><strong>Research Project:</strong> Demonstrate ML applications in cybersecurity</li>
+            </ul>
+
+            <h3 class="text-primary mt-4">Technology Stack</h3>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h5>Backend:</h5>
+                    <ul>
+                        <li>Python 3.x</li>
+                        <li>Flask Web Framework</li>
+                        <li>SQLite Database</li>
+                        <li>SQLAlchemy ORM</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Machine Learning:</h5>
+                    <ul>
+                        <li>Scikit-learn</li>
+                        <li>Random Forest Classifier</li>
+                        <li>30+ Feature Extraction</li>
+                        <li>Real-time Prediction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-primary mt-4">5 Core Modules</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5><i class="fas fa-user-lock text-primary"></i> 1. User Authentication</h5>
+                            <p>Secure login system with password hashing and session management.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5><i class="fas fa-link text-primary"></i> 2. URL Analysis</h5>
+                            <p>Domain age, HTTPS verification, and blacklist comparison.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5><i class="fas fa-envelope text-primary"></i> 3. Email Scanner</h5>
+                            <p>Keyword detection and sender verification analysis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5><i class="fas fa-robot text-primary"></i> 4. ML Detection</h5>
+                            <p>Advanced machine learning model for phishing prediction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="fas fa-graduation-cap text-primary"></i> 5. Awareness Training</h5>
+                            <p>Educational content, examples, tips, and interactive quizzes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-primary mt-4">Features</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <ul>
+                        <li>Real-time URL scanning</li>
+                        <li>Email content analysis</li>
+                        <li>ML-based prediction</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul>
+                        <li>Comprehensive scan history</li>
+                        <li>Interactive quizzes</li>
+                        <li>Safety tips & examples</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul>
+                        <li>User dashboard</li>
+                        <li>Detailed analysis reports</li>
+                        <li>Educational resources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mt-4">
+                <h5><i class="fas fa-exclamation-triangle"></i> Important Notice</h5>
+                <p class="mb-0">
+                    This is an <strong>educational project</strong> designed for learning purposes. 
+                    While we strive for accuracy, this tool should not be the sole basis for security 
+                    decisions. Always follow proper security protocols and consult with cybersecurity 
+                    professionals for critical applications.
+                </p>
+            </div>
+
+            <h3 class="text-primary mt-4">Project Goals</h3>
+            <ul>
+                <li>Raise awareness about phishing threats</li>
+                <li>Demonstrate ML applications in cybersecurity</li>
+                <li>Provide hands-on learning experience</li>
+                <li>Help users develop critical thinking skills</li>
+                <li>Promote safe internet practices</li>
+            </ul>
+
+            <div class="text-center mt-5">
+                <h4 class="text-primary mb-3">Ready to Learn?</h4>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg me-2">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">
+                    <i class="fas fa-user-plus"></i> Get Started
+                </a>
+                {% endif %}
+                <a href="{{ url_for('awareness') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-graduation-cap"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

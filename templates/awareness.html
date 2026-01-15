@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block title %}Phishing Awareness - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-white text-center mb-5">
+        <i class="fas fa-graduation-cap"></i> Phishing Awareness & Training
+    </h1>
+
+    <!-- Safety Tips Section -->
+    <div class="card mb-5 shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="fas fa-shield-alt"></i> Essential Safety Tips</h3>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Always Check HTTPS</h5>
+                            <p>Look for the padlock icon in the address bar before entering sensitive information. HTTPS encrypts your data.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Verify Sender Email</h5>
+                            <p>Check the sender's email address carefully. Phishers often use emails that look similar to legitimate ones.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-mouse-pointer"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Hover Before Clicking</h5>
+                            <p>Hover over links to see the actual URL destination before clicking. The display text can be misleading.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-key"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Use Strong Passwords</h5>
+                            <p>Use unique, complex passwords for each account. Consider using a password manager for better security.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Beware of Urgency</h5>
+                            <p>Phishing emails often create urgency. Legitimate companies don't pressure you to act immediately.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <div class="feature-icon" style="width: 50px; height: 50px; font-size: 20px;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-primary">Verify Independently</h5>
+                            <p>If an email seems suspicious, contact the organization directly using their official phone number or website.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phishing Examples -->
+    <div class="card mb-5 shadow-lg">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0"><i class="fas fa-exclamation-circle"></i> Common Phishing Examples</h3>
+        </div>
+        <div class="card-body p-4">
+            <!-- Example 1: Fake Bank Email -->
+            <div class="alert alert-danger border-start border-5 mb-4">
+                <h5 class="alert-heading"><i class="fas fa-envelope"></i> Example 1: Fake Bank Alert</h5>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="mb-1"><strong>From:</strong> security@bankoff-america.com</p>
+                    <p class="mb-1"><strong>Subject:</strong> URGENT: Your account has been suspended</p>
+                    <p class="mb-1"><strong>Body:</strong></p>
+                    <div class="border-start border-3 border-warning ps-3">
+                        <p><em>Dear Valued Customer,</em></p>
+                        <p><em>We detected unusual activity on your account. Click here immediately to verify your identity or your account will be permanently closed within 24 hours.</em></p>
+                        <p><em>[Click Here to Verify Account]</em></p>
+                    </div>
+                </div>
+                <h6 class="text-danger"><i class="fas fa-flag"></i> Red Flags:</h6>
+                <ul>
+                    <li>Suspicious sender email (bankoff-america.com instead of bankofamerica.com)</li>
+                    <li>Generic greeting ("Dear Valued Customer")</li>
+                    <li>Creates urgency and fear</li>
+                    <li>Requests immediate action</li>
+                    <li>Threatens account closure</li>
+                </ul>
+            </div>
+
+            <!-- Example 2: Fake Package Delivery -->
+            <div class="alert alert-warning border-start border-5 mb-4">
+                <h5 class="alert-heading"><i class="fas fa-box"></i> Example 2: Fake Delivery Notification</h5>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="mb-1"><strong>From:</strong> delivery@fedx-tracking.com</p>
+                    <p class="mb-1"><strong>Subject:</strong> Package delivery failed - Action required</p>
+                    <p class="mb-1"><strong>Body:</strong></p>
+                    <div class="border-start border-3 border-warning ps-3">
+                        <p><em>Your package could not be delivered. Click the link below to reschedule delivery:</em></p>
+                        <p><em>Tracking #: 1Z9999W99999999999</em></p>
+                        <p><em>http://fedx-tracking.com/track?id=xyz123</em></p>
+                    </div>
+                </div>
+                <h6 class="text-danger"><i class="fas fa-flag"></i> Red Flags:</h6>
+                <ul>
+                    <li>Misspelled domain (fedx instead of fedex)</li>
+                    <li>Unexpected package notification</li>
+                    <li>Suspicious URL structure</li>
+                    <li>No detailed package information</li>
+                </ul>
+            </div>
+
+            <!-- Example 3: Fake Prize Win -->
+            <div class="alert alert-info border-start border-5 mb-4">
+                <h5 class="alert-heading"><i class="fas fa-gift"></i> Example 3: Lottery/Prize Scam</h5>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="mb-1"><strong>From:</strong> prizes@amazon-winner.xyz</p>
+                    <p class="mb-1"><strong>Subject:</strong> Congratulations! You've won $1,000 Amazon Gift Card</p>
+                    <p class="mb-1"><strong>Body:</strong></p>
+                    <div class="border-start border-3 border-info ps-3">
+                        <p><em>Congratulations! You've been selected as our lucky winner!</em></p>
+                        <p><em>Claim your $1,000 Amazon gift card by clicking below and entering your details:</em></p>
+                        <p><em>[CLAIM YOUR PRIZE NOW]</em></p>
+                        <p><em>This offer expires in 2 hours!</em></p>
+                    </div>
+                </div>
+                <h6 class="text-danger"><i class="fas fa-flag"></i> Red Flags:</h6>
+                <ul>
+                    <li>Too good to be true offer</li>
+                    <li>Suspicious domain (.xyz TLD)</li>
+                    <li>Creates artificial time pressure</li>
+                    <li>You didn't enter any contest</li>
+                    <li>Requests personal information</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real vs Fake Comparison -->
+    <div class="card mb-5 shadow-lg">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0"><i class="fas fa-balance-scale"></i> Real vs Fake: Spot the Difference</h3>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-success">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-check-circle"></i> Legitimate Email</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>From:</strong> notifications@paypal.com</p>
+                            <p><strong>Subject:</strong> Your PayPal Summary</p>
+                            <div class="bg-light p-3 rounded">
+                                <p><em>Hi John Smith,</em></p>
+                                <p><em>Here's your PayPal summary for March 2026.</em></p>
+                                <p><em>You can view your full account activity by logging into your account.</em></p>
+                            </div>
+                            <div class="mt-3">
+                                <h6 class="text-success">Legitimate Signs:</h6>
+                                <ul class="small">
+                                    <li>✓ Official domain</li>
+                                    <li>✓ Personalized greeting</li>
+                                    <li>✓ No urgency</li>
+                                    <li>✓ No direct sensitive request</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-danger">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="mb-0"><i class="fas fa-times-circle"></i> Phishing Email</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>From:</strong> security@paypa1.com</p>
+                            <p><strong>Subject:</strong> Urgent Account Verification</p>
+                            <div class="bg-light p-3 rounded">
+                                <p><em>Dear User,</em></p>
+                                <p><em>Your account will be suspended! Click here NOW to verify or lose access forever!</em></p>
+                                <p><em>[Verify Account Immediately]</em></p>
+                            </div>
+                            <div class="mt-3">
+                                <h6 class="text-danger">Red Flags:</h6>
+                                <ul class="small">
+                                    <li>✗ Misspelled domain (paypa1)</li>
+                                    <li>✗ Generic greeting</li>
+                                    <li>✗ Creates urgency/fear</li>
+                                    <li>✗ Suspicious link</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    {% if current_user.is_authenticated %}
+    <div class="text-center">
+        <div class="card bg-gradient text-white shadow-lg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body p-5">
+                <h3 class="mb-4">Test Your Knowledge!</h3>
+                <p class="lead mb-4">Think you can spot phishing attempts? Take our interactive quiz!</p>
+                <a href="{{ url_for('quiz') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-question-circle"></i> Take the Quiz
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

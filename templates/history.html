@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-white mb-4">
+        <i class="fas fa-history"></i> Your Scan History
+    </h1>
+
+    <div class="card shadow-lg">
+        <div class="card-body">
+            {% if scans %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Type</th>
+                            <th>Input Data</th>
+                            <th>Result</th>
+                            <th>Confidence</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for scan in scans %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>
+                                {% if scan.scan_type == 'url' %}
+                                <span class="badge bg-primary"><i class="fas fa-link"></i> URL</span>
+                                {% else %}
+                                <span class="badge bg-success"><i class="fas fa-envelope"></i> Email</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-truncate" style="max-width: 350px;" title="{{ scan.input_data }}">
+                                {{ scan.input_data }}
+                            </td>
+                            <td>
+                                {% if scan.result == 'safe' %}
+                                <span class="badge badge-safe"><i class="fas fa-check-circle"></i> Safe</span>
+                                {% elif scan.result == 'suspicious' %}
+                                <span class="badge badge-suspicious"><i class="fas fa-exclamation-triangle"></i> Suspicious</span>
+                                {% else %}
+                                <span class="badge badge-phishing"><i class="fas fa-times-circle"></i> Phishing</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="progress" style="height: 20px">
+                                    <div class="progress-bar 
+                                        {% if scan.result == 'safe' %}bg-success
+                                        {% elif scan.result == 'suspicious' %}bg-warning
+                                        {% else %}bg-danger{% endif %}" 
+                                        role="progressbar"
+                                        data-width="{{ scan.confidence_score|default(0) }}">
+                                        {{ scan.confidence_score|round(0)|int }}%
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ scan.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-inbox fa-5x text-muted mb-3"></i>
+                <h4 class="text-muted">No scan history yet</h4>
+                <p class="text-muted">Start scanning URLs and emails to build your history</p>
+                <a href="{{ url_for('scan_url') }}" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Start Scanning
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

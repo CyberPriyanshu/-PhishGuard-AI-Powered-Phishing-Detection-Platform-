@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Email Scanner - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="fas fa-envelope-open-text text-success"></i> Email Phishing Scanner
+                    </h2>
+                    <p class="text-center text-muted mb-4">
+                        Analyze email content to detect phishing attempts
+                    </p>
+                    
+                    <form method="POST" action="{{ url_for('scan_email') }}">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="sender_name" class="form-label fw-bold">
+                                    <i class="fas fa-user"></i> Sender Name
+                                </label>
+                                <input type="text" class="form-control" id="sender_name" name="sender_name" 
+                                       placeholder="e.g., PayPal Support"
+                                       value="{{ request.form.get('sender_name', '') }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="sender_email" class="form-label fw-bold">
+                                    <i class="fas fa-at"></i> Sender Email *
+                                </label>
+                                <input type="email" class="form-control" id="sender_email" name="sender_email" 
+                                       placeholder="sender@example.com" required
+                                       value="{{ request.form.get('sender_email', '') }}">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label fw-bold">
+                                <i class="fas fa-heading"></i> Email Subject *
+                            </label>
+                            <input type="text" class="form-control" id="subject" name="subject" 
+                                   placeholder="e.g., Urgent: Verify your account" required
+                                   value="{{ request.form.get('subject', '') }}">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="body" class="form-label fw-bold">
+                                <i class="fas fa-align-left"></i> Email Body *
+                            </label>
+                            <textarea class="form-control" id="body" name="body" rows="8" 
+                                      placeholder="Paste the email content here..." required>{{ request.form.get('body', '') }}</textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-search"></i> Analyze Email
+                        </button>
+                    </form>
+
+                    {% if result %}
+                    <div class="scan-result mt-5">
+                        <!-- Overall Result -->
+                        <div class="alert alert-{{ result.color }} alert-dismissible fade show" role="alert">
+                            <h4 class="alert-heading">
+                                {% if result.result == 'safe' %}
+                                <i class="fas fa-check-circle"></i> Email Appears Safe
+                                {% elif result.result == 'suspicious' %}
+                                <i class="fas fa-exclamation-triangle"></i> Suspicious Email - Be Careful
+                                {% else %}
+                                <i class="fas fa-times-circle"></i> Phishing Email Detected!
+                                {% endif %}
+                            </h4>
+                            <p class="mb-0">
+                                <strong>Risk Level:</strong> {{ result.risk_level }}<br>
+                                <strong>Analyzed:</strong> {{ result.timestamp }}
+                            </p>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Analysis Details -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Analysis Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary mb-3">Email Information</h6>
+                                        <table class="table table-sm">
+                                            <tr>
+                                                <td><strong>Sender Domain:</strong></td>
+                                                <td>{{ result.sender_domain }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Domain Mismatch:</strong></td>
+                                                <td>
+                                                    {% if result.domain_mismatch %}
+                                                    <span class="badge bg-danger">Yes (Suspicious!)</span>
+                                                    {% else %}
+                                                    <span class="badge bg-success">No</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Generic Greeting:</strong></td>
+                                                <td>
+                                                    {% if result.has_generic_greeting %}
+                                                    <span class="badge bg-warning">Yes</span>
+                                                    {% else %}
+                                                    <span class="badge bg-success">No</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Links Found:</strong></td>
+                                                <td>{{ result.link_count }}</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary mb-3">Red Flags</h6>
+                                        <table class="table table-sm">
+                                            <tr>
+                                                <td><strong>Urgency Count:</strong></td>
+                                                <td>
+                                                    {% if result.urgency_count > 0 %}
+                                                    <span class="badge bg-warning">{{ result.urgency_count }}</span>
+                                                    {% else %}
+                                                    <span class="badge bg-success">0</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Name Issues:</strong></td>
+                                                <td>
+                                                    {% if result.name_issues %}
+                                                    <span class="badge bg-danger">Yes</span>
+                                                    {% else %}
+                                                    <span class="badge bg-success">No</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Attachment Mention:</strong></td>
+                                                <td>
+                                                    {% if result.has_attachment_mention %}
+                                                    <span class="badge bg-warning">Yes</span>
+                                                    {% else %}
+                                                    <span class="badge bg-info">No</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Confidence:</strong></td>
+                                                <td><strong>{{ result.confidence|round(1) }}%</strong></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                {% if result.subject_keywords %}
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Suspicious Keywords in Subject:</strong>
+                                    {% for keyword in result.subject_keywords %}
+                                    <span class="badge bg-warning text-dark">{{ keyword }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                {% if result.body_keywords %}
+                                <div class="alert alert-warning mt-2">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Suspicious Keywords in Body:</strong>
+                                    {% for keyword in result.body_keywords %}
+                                    <span class="badge bg-warning text-dark">{{ keyword }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                {% if result.links %}
+                                <div class="alert alert-info mt-2">
+                                    <i class="fas fa-link"></i>
+                                    <strong>Links Found in Email:</strong><br>
+                                    {% for link in result.links %}
+                                    <code class="d-block mt-1">{{ link }}</code>
+                                    {% endfor %}
+                                    <small class="text-muted">⚠️ Verify these links before clicking!</small>
+                                </div>
+                                {% endif %}
+
+                                <div class="progress mt-3" style="height: 30px">
+                                    <div class="progress-bar bg-{{ result.color }}" 
+                                         role="progressbar"
+                                         data-width="{{ result.confidence|default(0) }}">
+                                        Confidence: {{ result.confidence|round(1) }}%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="card">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0"><i class="fas fa-shield-alt"></i> Security Recommendations</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if result.result == 'safe' %}
+                                <div class="alert alert-success mb-0">
+                                    <h6><i class="fas fa-check-circle"></i> This email appears legitimate</h6>
+                                    <ul class="mb-0">
+                                        <li>Still verify sender authenticity if requesting sensitive actions</li>
+                                        <li>Check any links before clicking by hovering over them</li>
+                                        <li>Be cautious with any attachments</li>
+                                    </ul>
+                                </div>
+                                {% elif result.result == 'suspicious' %}
+                                <div class="alert alert-warning mb-0">
+                                    <h6><i class="fas fa-exclamation-triangle"></i> Proceed with extreme caution</h6>
+                                    <ul class="mb-0">
+                                        <li>Do NOT click any links or download attachments</li>
+                                        <li>Verify sender email address matches official domain</li>
+                                        <li>Contact organization directly using known contact information</li>
+                                        <li>Report this email to your IT department</li>
+                                    </ul>
+                                </div>
+                                {% else %}
+                                <div class="alert alert-danger mb-0">
+                                    <h6><i class="fas fa-ban"></i> This is likely a phishing email!</h6>
+                                    <ul class="mb-0">
+                                        <li><strong>Do NOT respond to this email</strong></li>
+                                        <li><strong>Do NOT click any links</strong></li>
+                                        <li><strong>Do NOT provide any personal information</strong></li>
+                                        <li>Report this email as phishing/spam</li>
+                                        <li>Delete the email immediately</li>
+                                    </ul>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Email Security Tips -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5><i class="fas fa-info-circle text-info"></i> Email Security Tips</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-danger">Red Flags to Watch For:</h6>
+                            <ul>
+                                <li>Urgent or threatening language</li>
+                                <li>Requests for personal information</li>
+                                <li>Generic greetings ("Dear Customer")</li>
+                                <li>Suspicious sender email addresses</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-success">Best Practices:</h6>
+                            <ul>
+                                <li>Verify sender before clicking links</li>
+                                <li>Hover over links to see destination</li>
+                                <li>Check for spelling errors</li>
+                                <li>Contact company directly if unsure</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

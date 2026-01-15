@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-white mb-4">
+        <i class="fas fa-tachometer-alt"></i> Welcome, {{ current_user.username }}!
+    </h1>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-1">Total Scans</h6>
+                        <div class="stats-number">{{ stats.total_scans }}</div>
+                    </div>
+                    <div class="feature-icon" style="width: 60px; height: 60px; font-size: 24px;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-1">Quiz Attempts</h6>
+                        <div class="stats-number">{{ stats.quiz_attempts }}</div>
+                    </div>
+                    <div class="feature-icon" style="width: 60px; height: 60px; font-size: 24px;">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="stats-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-white-50 mb-1">Account Status</h6>
+                        <div class="stats-number" style="font-size: 1.5rem;">Active</div>
+                    </div>
+                    <div class="feature-icon" style="width: 60px; height: 60px; font-size: 24px;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h4 class="mb-4"><i class="fas fa-bolt text-warning"></i> Quick Actions</h4>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('scan_url') }}" class="btn btn-outline-primary w-100 py-3">
+                                <i class="fas fa-link fa-2x mb-2"></i><br>
+                                Scan URL
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('scan_email') }}" class="btn btn-outline-success w-100 py-3">
+                                <i class="fas fa-envelope fa-2x mb-2"></i><br>
+                                Scan Email
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('quiz') }}" class="btn btn-outline-warning w-100 py-3">
+                                <i class="fas fa-question-circle fa-2x mb-2"></i><br>
+                                Take Quiz
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="{{ url_for('awareness') }}" class="btn btn-outline-info w-100 py-3">
+                                <i class="fas fa-graduation-cap fa-2x mb-2"></i><br>
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Scans -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mb-4"><i class="fas fa-history text-info"></i> Recent Scan History</h4>
+                    
+                    {% if stats.recent_scans %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Input</th>
+                                    <th>Result</th>
+                                    <th>Confidence</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for scan in stats.recent_scans %}
+                                <tr>
+                                    <td>
+                                        {% if scan.scan_type == 'url' %}
+                                        <span class="badge bg-primary"><i class="fas fa-link"></i> URL</span>
+                                        {% else %}
+                                        <span class="badge bg-success"><i class="fas fa-envelope"></i> Email</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-truncate" style="max-width: 300px;">
+                                        {{ scan.input_data }}
+                                    </td>
+                                    <td>
+                                        {% if scan.result == 'safe' %}
+                                        <span class="badge badge-safe">✓ Safe</span>
+                                        {% elif scan.result == 'suspicious' %}
+                                        <span class="badge badge-suspicious">⚠ Suspicious</span>
+                                        {% else %}
+                                        <span class="badge badge-phishing">✗ Phishing</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ scan.confidence_score|round(1) }}%</td>
+                                    <td>{{ scan.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="{{ url_for('history') }}" class="btn btn-outline-primary mt-3">
+                        <i class="fas fa-list"></i> View Full History
+                    </a>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> No scans yet. Start by scanning a URL or email!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

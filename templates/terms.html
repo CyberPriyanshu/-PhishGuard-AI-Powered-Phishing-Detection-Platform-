@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg">
+        <div class="card-body p-5">
+            <h1 class="text-center mb-4">
+                <i class="fas fa-file-contract text-primary"></i> Terms of Service
+            </h1>
+
+            <div class="alert alert-danger">
+                <h5><i class="fas fa-exclamation-triangle"></i> Educational Use Only</h5>
+                <p class="mb-0">This platform is designed exclusively for educational purposes and cybersecurity awareness training.</p>
+            </div>
+
+            <h3 class="mt-4">1. Acceptable Use</h3>
+            <p>You agree to use PhishGuard only for:</p>
+            <ul>
+                <li>Learning about phishing detection techniques</li>
+                <li>Testing URLs and emails with proper authorization</li>
+                <li>Educational research and training</li>
+                <li>Improving your cybersecurity awareness</li>
+            </ul>
+
+            <h3 class="mt-4">2. Prohibited Activities</h3>
+            <p>You must NOT use this platform for:</p>
+            <ul>
+                <li>Testing websites or services without authorization</li>
+                <li>Creating or distributing phishing content</li>
+                <li>Any illegal or malicious activities</li>
+                <li>Attempting to bypass security measures</li>
+                <li>Violating any applicable laws or regulations</li>
+            </ul>
+
+            <h3 class="mt-4">3. Disclaimer</h3>
+            <p><strong>This tool is provided "as is" for educational purposes only.</strong></p>
+            <ul>
+                <li>Results may not be 100% accurate</li>
+                <li>Should not be the sole basis for security decisions</li>
+                <li>No warranty of accuracy or reliability</li>
+                <li>Not responsible for any damages from use</li>
+            </ul>
+
+            <h3 class="mt-4">4. Data and Privacy</h3>
+            <ul>
+                <li>URLs and emails you scan are stored for analysis</li>
+                <li>Data is used only for improving the service</li>
+                <li>We do not share your data with third parties</li>
+                <li>You are responsible for data you submit</li>
+            </ul>
+
+            <h3 class="mt-4">5. Legal Compliance</h3>
+            <p>By using this platform, you agree to:</p>
+            <ul>
+                <li>Comply with all applicable laws and regulations</li>
+                <li>Respect computer fraud and abuse laws</li>
+                <li>Use the tool ethically and responsibly</li>
+                <li>Accept full responsibility for your actions</li>
+            </ul>
+
+            <h3 class="mt-4">6. Limitation of Liability</h3>
+            <p>
+                The creators and operators of PhishGuard shall not be liable for any direct, indirect, 
+                incidental, special, or consequential damages resulting from the use or inability to use 
+                this service.
+            </p>
+
+            <h3 class="mt-4">7. Modifications</h3>
+            <p>
+                We reserve the right to modify these terms at any time. Continued use of the platform 
+                constitutes acceptance of modified terms.
+            </p>
+
+            <div class="alert alert-info mt-4">
+                <h5><i class="fas fa-info-circle"></i> Questions?</h5>
+                <p class="mb-0">
+                    If you have questions about these terms or the appropriate use of this platform, 
+                    please contact us before proceeding.
+                </p>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

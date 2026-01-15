@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block title %}Home - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold text-white mb-4">
+                🛡️ Protect Yourself from Phishing Attacks
+            </h1>
+            <p class="lead text-white mb-4">
+                Advanced AI-powered phishing detection system with comprehensive awareness training. 
+                Learn to identify and protect yourself from cyber threats.
+            </p>
+            <div class="d-flex gap-3">
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('scan_url') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i> Scan URL Now
+                </a>
+                <a href="{{ url_for('awareness') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-graduation-cap"></i> Learn More
+                </a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Get Started Free
+                </a>
+                <a href="{{ url_for('awareness') }}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-graduation-cap"></i> Learn More
+                </a>
+                {% endif %}
+            </div>
+            
+            <!-- Educational Disclaimer Badge -->
+            <div class="alert alert-warning mt-4" role="alert">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Educational Purpose Only:</strong> 
+                This tool is designed for learning and cybersecurity awareness training.
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-white shadow-lg">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">
+                        <i class="fas fa-chart-line text-primary"></i> Real-Time Detection Stats
+                    </h3>
+                    <div class="row text-center mb-3">
+                        <div class="col-4">
+                            <h2 class="text-primary">{{ stats.accuracy }}%</h2>
+                            <p class="text-muted small">Detection Accuracy</p>
+                        </div>
+                        <div class="col-4">
+                            <h2 class="text-success">{{ stats.ml_features }}+</h2>
+                            <p class="text-muted small">ML Features</p>
+                        </div>
+                        <div class="col-4">
+                            <h2 class="text-info">{{ stats.total_scans }}</h2>
+                            <p class="text-muted small">Total Scans</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <h5 class="text-danger">{{ stats.phishing_detected }}</h5>
+                            <p class="text-muted small">Threats Blocked</p>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-success">{{ stats.safe_scans }}</h5>
+                            <p class="text-muted small">Safe Results</p>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="text-warning">{{ stats.recent_scans }}</h5>
+                            <p class="text-muted small">Last 24h</p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-sync-alt"></i> Live data from {{ stats.total_users }} users
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-5 fw-bold text-white">5 Powerful Modules</h2>
+            <p class="text-white-50">Complete phishing detection and awareness platform</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Module 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h4>User Authentication</h4>
+                    <p class="text-muted">
+                        Secure registration and login with password hashing. 
+                        Track your scan history and quiz progress.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Secure login system</li>
+                        <li><i class="fas fa-check text-success"></i> Personal dashboard</li>
+                        <li><i class="fas fa-check text-success"></i> Scan history tracking</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h4>URL Analysis</h4>
+                    <p class="text-muted">
+                        Comprehensive URL scanning with domain age, HTTPS checks, 
+                        and blacklist comparison.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Domain age verification</li>
+                        <li><i class="fas fa-check text-success"></i> SSL certificate check</li>
+                        <li><i class="fas fa-check text-success"></i> Blacklist comparison</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h4>Email Scanner</h4>
+                    <p class="text-muted">
+                        Detect phishing emails through keyword analysis 
+                        and sender verification.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Suspicious keywords</li>
+                        <li><i class="fas fa-check text-success"></i> Fake sender detection</li>
+                        <li><i class="fas fa-check text-success"></i> Email header analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>ML Detection</h4>
+                    <p class="text-muted">
+                        Advanced machine learning model analyzing 30+ features 
+                        for accurate predictions.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> 30+ URL features</li>
+                        <li><i class="fas fa-check text-success"></i> Random Forest model</li>
+                        <li><i class="fas fa-check text-success"></i> Probability scoring</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Awareness Training</h4>
+                    <p class="text-muted">
+                        Learn through real examples, safety tips, 
+                        and interactive quizzes.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Phishing examples</li>
+                        <li><i class="fas fa-check text-success"></i> Safety best practices</li>
+                        <li><i class="fas fa-check text-success"></i> Interactive quizzes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bonus Feature -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-primary">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4>Scan History</h4>
+                    <p class="text-muted">
+                        Complete history of all your scans with detailed 
+                        analysis and recommendations.
+                    </p>
+                    <ul class="list-unstyled text-start">
+                        <li><i class="fas fa-check text-success"></i> Full scan records</li>
+                        <li><i class="fas fa-check text-success"></i> Detailed reports</li>
+                        <li><i class="fas fa-check text-success"></i> Download results</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="row my-5">
+        <div class="col-12">
+            <div class="card bg-white">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-5">
+                        <i class="fas fa-cogs text-primary"></i> How It Works
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="h1 text-primary">1</div>
+                            <h5>Enter URL/Email</h5>
+                            <p class="text-muted">Paste the suspicious URL or email content</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="h1 text-primary">2</div>
+                            <h5>AI Analysis</h5>
+                            <p class="text-muted">Our ML model analyzes 30+ features</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="h1 text-primary">3</div>
+                            <h5>Get Results</h5>
+                            <p class="text-muted">Receive detailed phishing risk score</p>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="h1 text-primary">4</div>
+                            <h5>Learn & Protect</h5>
+                            <p class="text-muted">Understand threats and stay safe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    {% if not current_user.is_authenticated %}
+    <div class="row my-5">
+        <div class="col-12">
+            <div class="card bg-gradient text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body text-center p-5">
+                    <h2 class="mb-4">Ready to Protect Yourself?</h2>
+                    <p class="lead mb-4">Join thousands of users learning to identify phishing attacks</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-rocket"></i> Get Started Now - It's Free!
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    .stats-live {
+        animation: pulse 2s infinite;
+    }
+    
+    .stat-number {
+        font-weight: bold;
+        transition: all 0.5s ease;
+    }
+    
+    .stat-number.updated {
+        transform: scale(1.2);
+        color: #667eea !important;
+    }
+</style>
+
+<script>
+    // Auto-refresh stats every 30 seconds
+    function refreshStats() {
+        fetch('{{ url_for("index") }}')
+            .then(response => response.text())
+            .then(html => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const newStats = doc.querySelector('.card-body.p-5');
+                const currentStats = document.querySelector('.card-body.p-5');
+                
+                if (newStats && currentStats) {
+                    // Highlight changed numbers
+                    const numbers = currentStats.querySelectorAll('h2, h5');
+                    numbers.forEach(num => num.classList.add('updated'));
+                    
+                    setTimeout(() => {
+                        currentStats.innerHTML = newStats.innerHTML;
+                        numbers.forEach(num => num.classList.remove('updated'));
+                    }, 300);
+                }
+            })
+            .catch(err => console.log('Stats refresh error:', err));
+    }
+    
+    // Refresh every 30 seconds
+    setInterval(refreshStats, 30000);
+    
+    // Add live indicator pulse
+    document.addEventListener('DOMContentLoaded', function() {
+        const liveText = document.querySelector('small.text-muted');
+        if (liveText) {
+            liveText.classList.add('stats-live');
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}URL Scanner - PhishGuard{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">
+                        <i class="fas fa-link text-primary"></i> URL Phishing Scanner
+                    </h2>
+                    <p class="text-center text-muted mb-4">
+                        Enter any URL to check if it's safe or potentially a phishing attempt
+                    </p>
+                    
+                    <form method="POST" action="{{ url_for('scan_url') }}">
+                        <div class="mb-4">
+                            <label for="url" class="form-label fw-bold">
+                                <i class="fas fa-globe"></i> Website URL
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="url" name="url" 
+                                       placeholder="https://example.com" required 
+                                       value="{{ request.form.get('url', '') }}">
+                                <button type="submit" class="btn btn-primary px-4">
+                                    <i class="fas fa-shield-alt"></i> Scan URL
+                                </button>
+                            </div>
+                            <small class="form-text text-muted">
+                                Example: https://google.com or suspicious-bank-login.xyz
+                            </small>
+                        </div>
+                    </form>
+
+                    {% if result %}
+                    <div class="scan-result mt-5">
+                        <!-- Overall Result -->
+                        <div class="alert alert-{{ result.static_analysis.color|default('info') }} alert-dismissible fade show" role="alert">
+                            <h4 class="alert-heading">
+                                {% if verdict == 'safe' %}
+                                <i class="fas fa-check-circle"></i> URL Appears Safe
+                                {% elif verdict == 'suspicious' %}
+                                <i class="fas fa-exclamation-triangle"></i> Suspicious URL - Use Caution
+                                {% else %}
+                                <i class="fas fa-times-circle"></i> Phishing Detected!
+                                {% endif %}
+                            </h4>
+                            <p class="mb-0">
+                                <strong>Scanned URL:</strong> <code>{{ result.url }}</code><br>
+                                <strong>Scan Time:</strong> {{ result.timestamp }}
+                            </p>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <!-- Static Analysis Results -->
+                        {% if result.static_analysis.valid %}
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Static Analysis Results</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary">Security Checks</h6>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-{{ 'check text-success' if result.static_analysis.has_https else 'times text-danger' }}"></i>
+                                                HTTPS: {{ 'Enabled' if result.static_analysis.has_https else 'Not Enabled' }}
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-{{ 'check text-success' if result.static_analysis.domain_registered else 'times text-danger' }}"></i>
+                                                Domain Registered: {{ 'Yes' if result.static_analysis.domain_registered else 'No' }}
+                                            </li>
+                                            {% if result.static_analysis.domain_age %}
+                                            <li class="mb-2">
+                                                <i class="fas fa-calendar"></i>
+                                                Domain Age: {{ result.static_analysis.domain_age }} days
+                                            </li>
+                                            {% endif %}
+                                            <li class="mb-2">
+                                                <i class="fas fa-{{ 'times text-danger' if result.static_analysis.has_ip else 'check text-success' }}"></i>
+                                                IP in URL: {{ 'Yes (Suspicious)' if result.static_analysis.has_ip else 'No' }}
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6 class="text-primary">URL Structure</h6>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="fas fa-ruler"></i>
+                                                URL Length: {{ result.static_analysis.url_length }} chars
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-code"></i>
+                                                Special Characters: {{ result.static_analysis.special_char_count }}
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-sitemap"></i>
+                                                Subdomains: {{ result.static_analysis.subdomain_count }}
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fas fa-globe"></i>
+                                                TLD: .{{ result.static_analysis.tld }}
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                {% if result.static_analysis.suspicious_keywords_found %}
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <strong>Suspicious Keywords Found:</strong>
+                                    {% for keyword in result.static_analysis.suspicious_keywords_found %}
+                                    <span class="badge bg-warning text-dark">{{ keyword }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <div class="progress mt-3" style="height: 30px">
+                                    <div class="progress-bar bg-{{ result.static_analysis.color }}" 
+                                         role="progressbar"
+                                         data-width="{{ result.static_analysis.confidence|default(0) }}">
+                                        Confidence: {{ result.static_analysis.confidence }}%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- ML Analysis Results -->
+                        {% if result.ml_analysis.result != 'error' %}
+                        <div class="card mb-4">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0"><i class="fas fa-robot"></i> Machine Learning Analysis</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center mb-3">
+                                    <div class="col-md-4">
+                                        <h6 class="text-muted">Phishing Probability</h6>
+                                        <h2 class="text-{{ result.ml_analysis.color }}">
+                                            {{ result.ml_analysis.probability }}%
+                                        </h2>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6 class="text-muted">Risk Level</h6>
+                                        <h2 class="text-{{ result.ml_analysis.color }}">
+                                            {{ result.ml_analysis.risk_level.split('-')[0].strip() }}
+                                        </h2>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6 class="text-muted">Confidence</h6>
+                                        <h2 class="text-primary">
+                                            {{ result.ml_analysis.confidence }}%
+                                        </h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <strong>ML Model:</strong> Random Forest analyzing 30+ URL features
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Recommendations -->
+                        <div class="card">
+                            <div class="card-header bg-dark text-white">
+                                <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Recommendations</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if verdict == 'safe' %}
+                                <div class="alert alert-success">
+                                    <h6><i class="fas fa-check-circle"></i> This URL appears to be safe</h6>
+                                    <p class="mb-0">However, always verify the domain carefully and ensure it matches the intended website.</p>
+                                </div>
+                                {% elif verdict == 'suspicious' %}
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-triangle"></i> Exercise caution</h6>
+                                    <ul class="mb-0">
+                                        <li>Do not enter sensitive information</li>
+                                        <li>Verify the URL is from an official source</li>
+                                        <li>Look for signs of domain spoofing</li>
+                                        <li>Check for HTTPS and valid SSL certificate</li>
+                                    </ul>
+                                </div>
+                                {% else %}
+                                <div class="alert alert-danger">
+                                    <h6><i class="fas fa-times-circle"></i> Do NOT visit this URL!</h6>
+                                    <ul class="mb-0">
+                                        <li>This appears to be a phishing attempt</li>
+                                        <li>Do not enter any personal information</li>
+                                        <li>Do not download any files</li>
+                                        <li>Report this URL if received via email</li>
+                                    </ul>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Educational Tips -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5><i class="fas fa-lightbulb text-warning"></i> Quick Tips</h5>
+                    <ul>
+                        <li>Always check for HTTPS (padlock icon) before entering sensitive data</li>
+                        <li>Be wary of URLs with misspellings or extra characters</li>
+                        <li>Hover over links to see the actual destination before clicking</li>
+                        <li>Legitimate companies rarely ask for sensitive info via email links</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
